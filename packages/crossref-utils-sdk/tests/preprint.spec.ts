@@ -70,6 +70,26 @@ describe('preprintXml', () => {
     );
   });
 
+  test('prefixes a bare ROR ID with https://ror.org', () => {
+    const el = preprintXml({
+      ...basePreprint,
+      institution: { name: 'Volcano Lab', ror: '02y72wh86' },
+    });
+    expect(toXml(el)).toContain(
+      '<institution_id type="ror">https://ror.org/02y72wh86</institution_id>',
+    );
+  });
+
+  test('keeps a full ROR URL as given', () => {
+    const el = preprintXml({
+      ...basePreprint,
+      institution: { name: 'Volcano Lab', ror: 'https://ror.org/02y72wh86' },
+    });
+    expect(toXml(el)).toContain(
+      '<institution_id type="ror">https://ror.org/02y72wh86</institution_id>',
+    );
+  });
+
   test('emits up to five institutions', () => {
     const el = preprintXml({
       ...basePreprint,
