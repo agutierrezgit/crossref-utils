@@ -3,7 +3,7 @@ import { isUrl } from 'myst-cli-utils';
 import type { Institution } from './types.js';
 import { e } from './utils.js';
 
-const MAX_INSTITUTIONS = 5;
+const MAX_CROSSREF_INSTITUTIONS = 5;
 
 export function institutionXml(parts: Institution): Element {
   const { name, ror, isni, acronym, places = [], department } = parts;
@@ -28,5 +28,5 @@ export function institutionXml(parts: Institution): Element {
 export function createInstitutionsXml(institution?: Institution | Institution[]): Element[] {
   if (!institution) return [];
   const institutions = Array.isArray(institution) ? institution : [institution];
-  return institutions.slice(0, MAX_INSTITUTIONS).map(institutionXml);
+  return institutions.slice(0, MAX_CROSSREF_INSTITUTIONS).map(institutionXml);
 }
