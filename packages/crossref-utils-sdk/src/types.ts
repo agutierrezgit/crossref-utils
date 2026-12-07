@@ -73,10 +73,12 @@ export type Paper = {
 };
 
 export type Institution = {
-  name: string;
-  acronym?: string;
-  place?: string;
+  name?: string;
   ror?: string;
+  isni?: string;
+  acronym?: string;
+  places?: (string | undefined)[];
+  department?: string;
 };
 
 export type Preprint = Paper & {

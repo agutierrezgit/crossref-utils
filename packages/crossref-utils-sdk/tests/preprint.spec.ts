@@ -56,7 +56,7 @@ describe('preprintXml', () => {
       institution: {
         name: 'Volcano Lab',
         acronym: 'VL',
-        place: 'La Palma',
+        places: ['La Palma'],
         ror: 'https://ror.org/00abc1234',
       },
     });
